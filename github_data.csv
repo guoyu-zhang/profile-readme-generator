@@ -1,0 +1,648 @@
+Repo Name,Description,Languages,Readme
+3Cformer,Time series forecasting with Transformer and graph network,"{'Python': 117966, 'Shell': 16623}","# Crossing the Channels: Improving PatchTST for Long-Term Forecasting
+
+**3Cformer** is designed for **multivariate long-term time series forecasting (MLTSF)**, addressing the limitations of previous transformer models.
+
+### What Previous Approaches Missed
+
+- Channel-independent models ignore relationships between channels.
+- Channel-dependent models fail to effectively capture cross-channel interactions.
+
+### How 3Cformer Addresses This
+
+- Builds on **PatchTST**, a strong channel-independent transformer.
+- Adds a **Graph Convolutional Network (GCN)**.
+- Uses a **cosine similarity-based graph** to explicitly model cross-channel dependencies.
+- Evaluated on **5 real-world datasets**.
+- Achieves **state-of-the-art performance**, especially when cross-channel correlations are strong.
+
+---
+
+### Datasets
+
+We evaluate 3Cformer on multiple real-world datasets, all available from the **Time-Series-Library**: [https://github.com/thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library)
+
+To use the data, copy them into source_code/dataset. (We used ETTh1, ETTh2, ILI, Weather, and Exchange datasets)
+
+---
+
+### Model Architecture
+
+The overall architecture of our proposed approach, building upon PatchTST by incorporating a graph convolution module, highlighted by the blue rectangle, within the transformer encoder to capture cross-channel dependencies.
+
+<img src=""architecture.png"" alt=""Model Architecture"" width=""1000"">
+
+### Results
+
+Our model outperforms PatchTST for MLTSF on datasets that contain many highly correlated features, but has mixed performance, relative to PatchTST, on datasets with less correlated features. This is analysed in detail in our paper.
+
+<img src=""results.png"" alt=""Results"" width=""1000"">
+
+
+"
+ball-collection-robot,Lil robot that levitates ping pong balls for you,"{'Python': 832158, 'Jupyter Notebook': 201068, 'Roff': 22940, 'Dockerfile': 3530, 'Shell': 2027}","# Pong Pickup Pro
+
+Pong Pickup Pro is a robot designed to make your table tennis practice sessions more efficient and enjoyable! This autonomous robot detects and collects table tennis balls from a small area, eliminating the need for manual collection and reducing the risk of back problems associated with bending down.
+
+## How It Works
+
+The robot navigates its environment, detects table tennis balls, and collects them. It can then return the balls to a basket or, using its innovative fan system, levitate them one by one to waist height for easy collection by the user. If the user does not retrieve the ball after a certain amount of time, the robot will automatically lower it back into its collection bin.
+
+<p align=""center"">
+  <img src=""step1.png"" width=""200"" alt=""Step 1"">
+  <img src=""step2.png"" width=""200"" alt=""Step 2"">
+  <img src=""step3.png"" width=""200"" alt=""Step 3"">
+</p>
+
+Check out a short video of the Pong Pickup Pro in action: [Watch the Demo](https://www.youtube.com/shorts/jVamBR7NoEc)
+
+## System Architecture
+
+### Hardware
+
+The following diagram illustrates the hardware components of the Pong Pickup Pro:
+
+![Hardware Diagram](hardware.png)
+
+### Software
+
+The following is an overview of the software architecture:
+
+![Software Logic Diagram](software-logic.png)
+
+## Contributions
+
+In this group project, I was responsible for researching and developing the fan-based ball retrieval system. Additionally, I designed and 3D printed all custom components to build the robot and configured the power supply to ensure reliable operation of all integrated hardware.
+"
+computer-security-cw,Y3-CS,"{'Python': 9427979, 'C++': 7301372, 'Java': 2880865, 'HTML': 1946392, 'C': 910960, 'Yacc': 127754, 'Assembly': 77467, 'TeX': 54049, 'Shell': 35356, 'Hack': 31483, 'Lex': 22193, 'Batchfile': 21726, 'Makefile': 15883, 'CSS': 7637, 'GDB': 3094, 'JavaScript': 2958}","# Y3 - CS
+Computer Security
+
+## Sections
+
+* Assignment 1 (complete) 
+
+"
+computer-vision-cw,U-Net and prompt-based semantic segmentation,{'Python': 198717},"# Investigating U-Net Designs and Extensions for Semantic Segmentation
+
+This project explores an **enhanced U-Net** for image segmentation, integrating **residual connections** and **attention mechanisms**. We also investigate three extensions to the U-Net architecture:
+
+1.  Autoencoder pretraining
+2.  CLIP visual encoder
+3.  Prompt-based segmentation
+
+All models are evaluated on the **Oxford-IIIT Pet dataset**.
+
+## Models
+
+- **Enhanced U-Net**: The core model, featuring an encoder-decoder architecture with residual connections and attention gates for improved accuracy.
+- **Autoencoder + U-Net**: The encoder of the U-Net is pretrained as an autoencoder to reconstruct input images before being used for the segmentation task.
+- **CLIP + U-Net**: The U-Net's encoder is replaced with a pretrained CLIP visual encoder for feature extraction.
+- **Prompt-Based U-Net**: This model uses spatial (point and box) and textual prompts to guide the segmentation process.
+
+## User Interface
+
+An interactive Gradio UI is available in `app.py`.
+
+![UI Screenshot](UI.png)
+
+## Results
+
+### Evaluation Metrics
+
+The Enhanced U-Net achieves the strongest overall performance, while the Prompts + Enhanced U-Net closely follows. Both the CLIP features + Enhanced U-Net and Autoencoder + Enhanced U-Net show comparatively lower segmentation performance. The results are further analysed in our report.
+
+![Segmentation Results](results.png)
+
+### Mask Visualisation
+
+Below are some examples of the segmentation masks produced by the models.
+
+![Mask Visualisation](visualisation.png)
+
+## How to Use
+
+### Training
+
+To train a model, run the corresponding script in the `src/training` directory. For example, to train the enhanced U-Net, run:
+
+```bash
+python src/training/train_class_weighted.py
+```
+
+### Evaluation
+
+To evaluate a trained model, run the corresponding script in the `src/evaluation` directory. For example:
+
+```bash
+python src/evaluation/evaluation.py
+```
+
+### Robustness Evaluation
+
+We tested the models' robustness against various image perturbations, including:
+
+- Gaussian Noise
+- Gaussian Blur
+- Contrast & Brightness Changes
+- Occlusion
+- Salt & Pepper Noise
+
+To run the robustness evaluation, use the `robustness_exploration.py` script in the `src/robustness` directory. The results can be visualized using the `robustness_plot.py` script.
+"
+connect-x,Connect-4 style Java game,{'Java': 28445},"# ConnectX 
+ConnectX is a game based on the popular board game Connect 4. 
+
+ConnectX is built with Java following MVC patterns and OOP principles.
+This game allows customization of board sizes and winning conditions and features 
+a minimax NPC.
+
+## Setup
+Clone this repository. You will need Java installed on your machine.
+
+First cd into /src then to compile the program do
+```
+javac ConnectFour.java
+```
+Next, run the program
+
+```
+java ConnectFour.java
+```
+## Screenshots
+
+
+![Main Menu](/screenshots/mainMenu.png?raw=true ""Main Menu"")
+![Fresh Game](/screenshots/freshGame.png?raw=true ""Fresh Game"")
+![Ingame Menu](/screenshots/ingameMenu.png?raw=true ""Ingame Menu"")
+![End of Game](/screenshots/endOfGame.png?raw=true ""End of Game"")
+"
+deep-learning-cw,Deep learning with EMNIST,"{'Jupyter Notebook': 250273, 'Python': 160383, 'TeX': 133018, 'Shell': 5279}","# Machine Learning Practical
+
+This repository contains the code for the University of Edinburgh [School of Informatics](http://www.inf.ed.ac.uk) course Machine Learning Practical.
+
+This assignment-based course is focused on the implementation and evaluation of machine learning systems. Students who do this course will have experience in the design, implementation, training, and evaluation of machine learning systems.
+
+The code in this repository is split into:
+
+  *  a Python package `mlp`, a [NumPy](http://www.numpy.org/) based neural network package designed specifically for the course that students will implement parts of and extend during the course labs and assignments,
+  *  a series of [Jupyter](http://jupyter.org/) notebooks in the `notebooks` directory containing explanatory material and coding exercises to be completed during the course labs.
+
+## Remote working
+
+If you are working remotely, follow this [guide](notes/remote-working-guide.md).
+
+## Getting set up
+
+Detailed instructions for setting up a development environment for the course are given in [this file](notes/environment-set-up.md). Students doing the course will spend part of the first lab getting their own environment set up.
+
+"
+DurHack24-supply-chain,Mock Supply Chain for DurHack24,"{'TypeScript': 124905, 'JavaScript': 16173, 'CSS': 2388, 'HTML': 367}","# Durhack24: Supply Chain Visualization 
+
+Supply chain visualization tool made during DurHack 2024. 
+Aims to optimize supply chain but we didn't get there in the end.
+
+## Installation
+
+1. **Install dependencies for both the client and server**
+   ```bash
+   cd client
+   npm install
+   cd ../server
+   npm install
+   
+3. **Run both client and server**
+   ```bash
+   cd client
+   npm run dev
+   cd ../server
+   npm run dev
+   
+"
+explainable-spatial-vqa,Master's Dissertation: Spatially Grounded Compositional Reasoning for Explainable Visual Question Answering,"{'Python': 749786, 'Jupyter Notebook': 568988, 'Shell': 2452}","# Spatially Grounded Compositional Reasoning for Explainable Visual Question Answering
+
+Many VQA models achieve high accuracy by exploiting statistical shortcuts rather than reasoning about the image content. For example, a model might answer ""What colour is the sky?"" as ""blue"" simply because blue skies are common in training data.  
+
+Our approach ensures that the model **grounds each reasoning step in the image** using bounding boxes. This forces the model to ""look"" at the image during every step, rather than relying on biases or shortcuts.
+
+## CLEVR Dataset & Programs
+
+We use the [**CLEVR** dataset](https://github.com/facebookresearch/clevr-dataset-gen), a synthetic benchmark for compositional visual reasoning. Each image contains simple 3D objects with attributes such as shape, colour, size, and material. Questions come with **functional programs**, sequences of operations required to answer the question.  
+
+*Example:*  
+Image: Tiny cyan cube and large red sphere  
+Question: ""How many other objects have the same shape as the tiny cyan cube?""  
+Program steps:  
+1. `filter_shape[cube]` – select all cubes  
+2. `filter_size[tiny]` – select tiny cubes  
+3. `count` – count the resulting objects  
+
+## Framework Overview
+
+The framework consists of two main components: **Program Generator** and **Program Executor**. Programs generated from questions are fed step by step into the executor. During inference, intermediate inputs and outputs are saved and retrieved from an inference cache.  
+
+<p align=""center"">
+  <img src=""overall.png"" alt=""Overall Framework"" width=""500"">
+</p>
+
+
+### Program Generator
+* Uses an **encoder-decoder architecture with attention** to predict the program sequence from a natural language question.  
+
+### Program Executor
+* Transformer-based model that processes three inputs: the image, the current function, and dependencies from previous steps.  
+* Outputs are either **bounding boxes** (for object identification) or a **single token** (for logical or counting steps), depending on the current operation.  
+
+![Program Executor Architecture](architecture.png)  
+
+## Example 
+
+Example of incorrect program with incorrect answer: An error in the relate[front] function propagates through subsequent steps.
+![Incorrect Reasoning Example](example-1.png)  
+
+## 📊 Findings
+
+* **Faithfulness**: Correct reasoning strongly correlate with correct answers (whereas incorrect reasoning strongly correlate with incorrect answers), much more so than in baseline models. This confirms that the model relies on reasoning paths and image content rather than shortcuts.  
+* **Generalisation**: While overall accuracy does not match state-of-the-art models, our framework is more robust on CLEVR-CoGenT. In this dataset, colors are reassigned to different shapes in split B compared to split A, so models that rely on learned color-shape correlations perform worse. By forcing the model to visually ground each reasoning step, our framework avoids relying on these spurious correlations and generalizes better to novel combinations.
+
+"
+foundations-NLP,Foundations of NLP cws,"{'Jupyter Notebook': 1445608, 'Python': 130910}","# Y3 - FNLP
+Foundations of Natural Language Processing
+
+
+## Sections
+
+* Assignment 1 (complete) 
+* Assignment 2
+* Lab 1
+* Lab 2
+* Lab 3
+"
+guoyu-zhang,My personal repository,{},"### Hi there 👋
+
+My name is Guoyu Zhang, I'm a software engineer intern at Arm and penultimate year computer science student at The University of Edinburgh.
+
+### About me
+
+- 🔭 I’m currently working on [ILCoffee](https://github.com/guoyu-zhang/ILCoffee).
+- 🌱 I’m currently learning about development with Python, NLP, and ML.
+- 💬 Ask me anything about Edinburgh, whether it be best walks or restaurants. 
+
+### Get in touch
+
+- [Email](mailto:gyzhang2016@gmail.com)
+- [Linkedin](https://www.linkedin.com/in/guoyu-zhang)
+
+
+
+
+
+"
+hello-world,Getting started with GitHub,{},"# hello-world
+Getting started with GitHub, 
+Today is the 15th of February 2022
+"
+ilcoffee-app,Edinburgh's independent coffee shops,"{'JavaScript': 17133, 'HTML': 1743, 'Procfile': 19}","# ilcoffee :coffee:
+ilcoffee is an application showcasing independent coffee shops in Edinburgh.
+
+**Motivation**
+
+* Edinburgh has the most coffee shops per 100,000 people in Europe. [source](https://www.publicsectorcatering.co.uk/news/research-reveals-edinburgh-coffee-capital-europe)
+* The city is also the biggest supporter of independently-owned coffee shops. [source](https://www.edinburghlive.co.uk/best-in-edinburgh/spilling-beans-edinburgh-named-uks-16211163). 
+
+ILCoffee aims to take advantage of this popularity by first providing a platform for coffee enthusiasts to discover city favourites and hidden gems. Next stages for this application will aim to incorporate a method for user and cafe engagment and a potential coffee membership plan with select cafes.
+
+**Technologies Used**
+* Built using React, Redux, Node, Express and MongoDB. 
+* Google Maps API is used
+to build a pipeline for processing up to date data for coffee shops. 
+* Deployed with Heroku and Netlify, the application can be accessed at [ilcoffee.xyz](https://ilcoffee.xyz).
+
+
+## Installation and Setup
+Clone this repository. You will need node and npm installed globally on your machine.
+
+**Credentials**
+
+As the credentials directory has been ignored when pushing to Github, you will need to create a directory and file as such: /credentials/credentials.js within the server directory. This file should look like the following, changing appropriate fields for your credentials.
+```
+export const MAP_API_KEY = ""YOUR API KEY"";
+export const MONGODB_USERNAME = ""YOUR MONGODB USERNAME"";
+export const MONGODB_PASSWORD = ""YOUR MONGODB PASSWORD"";
+```
+
+**To start up server:**
+
+ First cd into /server then
+```bash
+npm install
+npm start
+```
+**To start up client:**
+
+First cd into /client then
+```bash
+npm install --force
+npm start
+```
+
+**Potential Error**
+
+Please make sure ports 3000 and 5000 are both free, port 3000 is used to host client and port 5000 is used to host server.
+
+If you are on macOS Monterey, port 5000 may be taken up by AirPlay. Find out how to resolve this issue [here](https://medium.com/pythonistas/port-5000-already-in-use-macos-monterey-issue-d86b02edd36c).
+
+
+## Screenshots
+
+![Hero Mockup](/mockups/mockUpMain.png?raw=true ""Hero Mockup"")
+![Cards Mockup](/mockups/mockUpCards.png?raw=true ""Cards Mockup"")
+
+## Features coming soon
+
+
+* Menu for each cafe.
+* Map for all cafes.
+
+**Long Term Goals**
+* Real-time deals for cafe items.
+* User profiles for engagment.
+* Popular today (tracks how many coffees bought at a shop today).
+* Perhaps a way to have a monthly coffee subscription with coffe shops.
+
+
+"
+IoT-human-activity-recognition,IoT app for activity recognition,"{'Kotlin': 101018, 'Java': 44472}","# Human Activity Recognition using the Respeck Monitor
+
+The aim of this project is to develop an Internet of Things (IoT) enabled mobile application that leverages machine learning to analyse physical activity, social signals and sleep quality using sensor data.
+
+The app connects to a Bluetooth device (Respeck) which is attached to the user’s lower left ribcage. Machine learning models run inferences on this data to infer user activities or sleeping patterns. These analyses can then be visualised using interactive graphs.
+"
+machine-learning-systems-cw,GPU programming & simple autoscaling + load balancing,"{'Python': 106200, 'Cuda': 9690, 'Jupyter Notebook': 3028, 'Makefile': 276}","# Machine Learning Systems - 2024/2025
+
+This course focuses on building and deploying machine learning systems, with hands-on programming tasks, paper writing, and peer reviews.
+
+## Tasks
+
+### Task 1: GPU Programming
+
+In this task, we implemented a custom high-performance KNN operator using Cupy. This task was divided into two parts:
+
+- **Part 1: K-Nearest Neighbors (KNN)**: We implemented four different distance functions (Cosine, L2, Dot Product, and Manhattan) and a Top-K algorithm to find the nearest vectors.
+- **Part 2: K-Means and Approximate Nearest Neighbor (ANN)**: We implemented the K-Means clustering algorithm and used it to build an ANN search algorithm.
+
+The goal of this task was to learn about GPU programming, performance optimization, and profiling. We wrote a report analyzing the implementation, performance, and scalability.
+
+### Task 2: Integration into Distributed System
+
+In this task, we built and optimized a FastAPI-based Retrieval-Augmented Generation (RAG) service. This task was divided into four steps:
+
+- **Step 1: Build a RAG Service**: We created a basic RAG service that combines document retrieval with text generation.
+- **Step 2: Performance Testing**: We created a script to test the service with different request rates to measure its performance.
+- **Step 3: Optimization**: We implemented a request queue and batch processing mechanism to handle concurrent requests and improve performance.
+- **Step 4: Autoscaling and Load Balancing**: We implemented a load balancer and autoscaler to dynamically adjust the number of service replicas based on the request rate.
+
+The goal of this task was to learn about building and deploying end-to-end machine learning systems, measuring system performance, and optimizing for scalability.
+
+### Paper Writing
+
+- We wrote a paper documenting the work on both tasks in the format of a NeurIPS or ICML paper. This can be found: [MLS-report](./MLS-report.pdf).
+"
+multilang-phrase-search,,"{'Python': 6925, 'JavaScript': 2099, 'HTML': 859, 'CSS': 707}","# Phrase Search
+
+This project aims to help a user find clips of native speakers spoeaking a desired phrase.
+"
+NLU-cw1,RNN & GRU for NLP,"{'Python': 78026, 'Shell': 3669}",
+NLU-cw2,Neural machine translation with Transformer,"{'Python': 190709, 'Perl': 9152, 'Shell': 7590}",
+OOP-cw,Path planning using A*,{'Java': 47509},"# PizzaDronz
+
+University coursework to process data from API and efficiently plan a pizza delivery route using A* algorithm.
+
+Please see [project report](ilp-report.pdf) for more details.
+"
+personalised-llm-with-lora,Undergraduate Dissertation: User-Centric and Parameter-Efficient Large Language Models,"{'Jupyter Notebook': 271506, 'Python': 72703, 'Shell': 17884}","# User-Centric and Parameter-Efficient LLMs
+
+This project explores how to efficiently align Large Language Models (LLMs) with the unique preferences of individual users.
+
+## Challenge & Approach
+
+* **Challenge**: Standard LLMs are aligned to general population preferences, not individuals. Fine-tuning a unique multi-billion parameter model for every user is computationally impractical.
+* **Approach**: This project uses a parameter-efficient method to create lightweight, modular ""preference adapters"" for each user. These adapters can be easily loaded onto a base LLM to tailor its responses without altering the original model.
+
+## Contributions
+
+* **Created two novel datasets** to capture individual user preferences.
+* **Demonstrated effective user-specific alignment** using Direct Preference Optimization (DPO) and Low-Rank Adaptation (LoRA).
+* **Analysed adapter merging** as a technique to improve generalisation for new users.
+* **Explored data efficiency** for meaningful preference learning on the two datasets.
+
+
+## Findings
+
+1. The model effectively captures preferences on both datasets, outperforming the baseline.
+2. Merging adapters from different users showing commonalities with a tiny sample of an unseen user's preferences improves accuracy compared to baseline.
+3. A minimum of 400 training samples is required for meaningful improvements over the baseline (for our two datasets).
+
+
+## Materials
+
+The two datasets created for this project are available on the Hugging Face Hub:  **[huggingface.co/guoyu-zhang](https://huggingface.co/guoyu-zhang)**
+
+* **Stanford Human Preferences Subset (SHPS)**: A filtered subset of the Stanford Human Preferences dataset which was then annotated by users.
+* **User-Specific Preferences (USP)**: LLM-generated data designed to allow for expression of different preferences among users annotating the data.
+
+The trained LoRA adapters for each user are also available on the Hugging Face Hub.
+"
+profile-readme-generator,,{},
+reddit-shorts-generator,Generating slop 😓,"{'Python': 8712, 'TypeScript': 8430, 'Rich Text Format': 1361}","# Remotion video
+
+<p align=""center"">
+  <a href=""https://github.com/remotion-dev/logo"">
+    <picture>
+      <source media=""(prefers-color-scheme: dark)"" srcset=""https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.gif"">
+      <img alt=""Animated Remotion Logo"" src=""https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif"">
+    </picture>
+  </a>
+</p>
+
+Welcome to your Remotion project!
+
+## Commands
+
+**Install Dependencies**
+
+```console
+npm i
+```
+
+**Start Preview**
+
+```console
+npm start
+```
+
+**Render video**
+
+```console
+npm run build
+```
+
+**Upgrade Remotion**
+
+```console
+npm run upgrade
+```
+
+## Captioning
+
+Replace the `sample-video.mp4` with your video file.
+Caption all the videos in you `public` by running the following command:
+
+```console
+node sub.mjs
+```
+
+Only caption a specific video:
+
+```console
+node sub.mjs <path-to-video-file>
+```
+
+Only caption a specific folder:
+
+```console
+node sub.mjs <path-to-folder>
+```
+
+## Configure Whisper.cpp
+
+Captioning will download Whisper.cpp and the 1.5GB big `medium.en` model. To configure which model is being used, you can configure the variables in `whisper-config.mjs`.
+
+### Non-English languages
+
+To support non-English languages, you need to change the `WHISPER_MODEL` variable in `whisper-config.mjs` to a model that does not have a `.en` sufix.
+
+## Docs
+
+Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+
+## Help
+
+We provide help on our [Discord server](https://remotion.dev/discord).
+
+## Issues
+
+Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
+
+## License
+
+Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+"
+reinforcement-learning-cw,Various RL techniques from MDP to DQN,{'Python': 132145},
+social-habit-tracker,BeReal style habit tracking,"{'TypeScript': 214636, 'PLpgSQL': 4143}","# Social Habit Tracker
+
+A React Native app built with Expo & Supabase that helps users track habits with photo proof and share their progress in a social feed.
+
+## Features
+
+- 📱 **Habit**: Create, edit, and delete personal habits
+- 📸 **Photo Proof**: Capture images when completing habits
+- 🌐 **Social Feed**: See other users' habit completions
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Set up Supabase Project
+
+Go to Supabase and create a new project, get API keys and set up .env
+
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+```
+
+### 3. Set up Database Schema
+
+Run init_db.sql in Supabase SQL Editor.
+
+### 5. Run the App
+
+Start the development server
+
+```bash
+
+npx expo start
+
+```
+"
+sudoku-solver,Iterative pruning Sudoku solver,{'Haskell': 6331},"# Sudoku Solver
+
+Haskell coursework to solve sudoku puzzles by iterative pruning.
+"
+YouTube-summarizer,Summarises a YouTube video using Gemini (free).,"{'Python': 11202, 'HTML': 9949, 'Procfile': 21}","# YouTube Video Summarizer
+
+This is a simple web app that takes a YouTube video URL, retrieves the transcript and generates a summary using the Gemini API.
+
+Summaries can be saved to and managed from a PostgreSQL database.
+
+Built with:
+
+- Python
+- Google Gemini API
+- YouTube Data API
+- PostgreSQL
+- Simple HTML, CSS & JavaScript frontend
+
+---
+
+## Features
+
+- Extracts video transcripts (with proxy support)
+- Uses Gemini to generate summaries
+- Save summaries to a database and view them anytime
+
+---
+
+## Installation
+
+1. **Clone the repo**
+
+```bash
+git clone https://github.com/guoyu-zhang/YouTube_summarizer.git
+cd YouTube_summarizer
+```
+
+2. **Create venv and install requirements**
+
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+3. **Set environement variables**
+
+Create a .env in the root with the following. This tool uses Webshare rotational proxies.
+
+```bash
+GOOGLE_API_KEY=your_gemini_api_key
+GOOGLE_CLOUD_API_KEY=your_youtube_data_api_key
+DATABASE_URL=postgresql://username:password@host:port/dbname
+
+# Optional - adding these will allow for proxies and deployment on cloud services, as YouTube blocks cloud IPs.
+PROXY_USERNAME=your_proxy_username
+PROXY_PASSWORD=your_proxy_password
+```
+
+3. **Running the app**
+
+```bash
+python app.py
+```
+
+## TODO Features
+
+Add user authentication to allow for multiple users.
+"
